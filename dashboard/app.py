@@ -15,6 +15,7 @@ if ROOT not in sys.path:
 
 from dashboard.components.filters import comparison_control, date_controls, preserve_widget
 from dashboard.components.layout import load_theme
+from dashboard.components.monitoring import log_dashboard_error, start_session_metrics_publisher
 from dashboard.components.navigation import brand, sidebar
 from dashboard.components.report import Report, active_report
 from dashboard.components.session_heartbeat import refresh_session_heartbeat
@@ -41,6 +42,7 @@ def main() -> None:
         page_title="CommercePulse", page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="auto"
     )
     refresh_session_heartbeat()
+    start_session_metrics_publisher()
     load_theme()
     pages = [
         st.Page(
@@ -60,6 +62,7 @@ def main() -> None:
     try:
         snapshot = gold_snapshot(os.getenv("DASHBOARD_DATABASE_URL"))
     except DataSourceError as error:
+        log_dashboard_error("data_source", error)
         with st.container(key="cp_toolbar"):
             brand()
         st.error(str(error))

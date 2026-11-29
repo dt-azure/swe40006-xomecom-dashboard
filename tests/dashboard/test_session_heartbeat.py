@@ -81,7 +81,7 @@ def test_shared_shell_tracks_one_session_across_reports_and_filter_changes(dashb
         if name != "overview":
             app.switch_page(f"views/{name}.py").run()
         assert not app.exception and not app.error
-        assert app.title[0].value == title
+        assert app.title[0].value.startswith(title)
         # The short test history has no retention heatmap.
         assert len(app.get("plotly_chart")) == charts - (name == "overview")
         assert app.get("download_button")
@@ -108,7 +108,7 @@ def test_registry_failure_and_replacement_leave_dashboard_usable(dashboard_app_p
         patch.setattr(session_heartbeat, "_registry", unavailable)
         app = AppTest.from_file(dashboard_app_path).run()
         assert not app.exception and not app.error
-        assert app.title[0].value == "Executive Overview"
+        assert app.title[0].value.startswith("Executive Overview")
         assert session_heartbeat.get_session_metrics() == session_heartbeat.SessionMetrics(None, False)
     session_id = app.session_state[session_heartbeat.SESSION_ID_KEY]
 

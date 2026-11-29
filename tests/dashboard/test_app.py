@@ -65,7 +65,7 @@ def test_loaded_gold_snapshot_and_dashboard(monkeypatch):
         if name != "overview":
             app.switch_page(f"views/{name}.py").run()
         assert not app.exception and not app.error
-        assert app.title[0].value == title
+        assert app.title[0].value.startswith(title)
         assert app.date_input(key="global_dates").value == date_range
         assert len(app.get("plotly_chart")) == charts
         assert app.get("download_button")

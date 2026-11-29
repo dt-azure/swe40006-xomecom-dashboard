@@ -23,7 +23,7 @@ markers = [
 [tool.ruff]
 line-length = 120
 target-version = "py313"
-extend-exclude = ["data"]
+extend-exclude = ["data", "docs"]  # docs/ holds report diagram scripts, not app code
 
 [tool.ruff.lint]
 # E/F: pycodestyle + pyflakes, I: import sorting, B: bugbear, UP: modern syntax
